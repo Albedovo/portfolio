@@ -51,7 +51,7 @@
 .hero p.hero-name{font-family:var(--display);font-size:24px;line-height:1.2;letter-spacing:-.02em;margin:0;white-space:normal;word-spacing:normal;color:var(--ink)}
 .hero p.hero-name em,.hero p.hero-name i{font-style:normal;color:var(--pink)}
 .hero-name-alias{font:500 13px/1.2 var(--body,Arial,sans-serif);letter-spacing:0;margin-left:12px}
-.hero h1.hero-slogan{font-family:var(--display);font-weight:400;font-size:clamp(76px,10.2vw,156px);line-height:.94;letter-spacing:-.04em;margin:0;padding:0;color:var(--ink);max-width:10em}
+.hero h1.hero-slogan{font-family:var(--display);font-weight:400;font-size:clamp(62px,7.7vw,118px);line-height:.94;letter-spacing:-.04em;margin:0;padding:0;color:var(--ink);max-width:10em}
 .hero h1.hero-slogan em{font-style:normal;color:var(--pink);-webkit-text-stroke:0;text-shadow:none;animation:none;transform:none}
 .hero-sub{margin-top:6px;padding-top:20px;width:min(880px,100%)}
-@media(max-width:800px){.hero-main{gap:24px;padding:32px 0}.hero p.hero-name{font-size:21px;word-spacing:normal}.hero-name-alias{font-size:12px;margin-left:8px}.hero h1.hero-slogan{font-size:clamp(54px,12.3vw,96px);line-height:1;letter-spacing:-.04em}.hero-sub{margin-top:6px;padding-top:18px}}
+@media(max-width:800px){.hero-main{gap:24px;padding:32px 0}.hero p.hero-name{font-size:21px;word-spacing:normal}.hero-name-alias{font-size:12px;margin-left:8px}.hero h1.hero-slogan{font-size:clamp(44px,10vw,76px);line-height:1;letter-spacing:-.04em}.hero-sub{margin-top:6px;padding-top:18px}}
