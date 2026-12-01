@@ -78,3 +78,12 @@
 /* Keep play expressive without a boxed label. */
 .hero h1.hero-slogan em{background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--pink);padding:0 .04em .07em;margin-left:0;rotate:0deg;font-size:1em}
 .hero h1.hero-slogan em::before{left:0;right:0;bottom:.025em;height:.12em;border-bottom:.055em solid var(--cyan);z-index:-1}
+
+/* The complete phrase moves in a gentle, staggered rhythm. */
+.hero-slogan .slogan-serious,.hero-slogan .slogan-about,.hero h1.hero-slogan em{display:inline-block;transform-origin:50% 85%;animation:slogan-wave 5.5s cubic-bezier(.25,.8,.3,1) infinite}
+.hero-slogan .slogan-about{animation-delay:.16s}
+.hero h1.hero-slogan em{animation-delay:.32s}
+.hero-slogan .slogan-serious:hover,.hero-slogan .slogan-about:hover,.hero h1.hero-slogan em:hover{animation:slogan-reply .65s cubic-bezier(.2,.8,.3,1)}
+@keyframes slogan-wave{0%,8%,36%,100%{transform:translateY(0) rotate(0)}17%{transform:translateY(-.065em) rotate(-1.3deg)}25%{transform:translateY(.012em) rotate(.6deg)}31%{transform:translateY(-.015em) rotate(0)}}
+@keyframes slogan-reply{0%,100%{transform:translateY(0) rotate(0)}38%{transform:translateY(-.08em) rotate(-2deg)}72%{transform:translateY(.012em) rotate(.6deg)}}
+@media(prefers-reduced-motion:reduce){.hero-slogan .slogan-serious,.hero-slogan .slogan-about,.hero h1.hero-slogan em,.hero-slogan .slogan-serious:hover,.hero-slogan .slogan-about:hover,.hero h1.hero-slogan em:hover{animation:none}}
