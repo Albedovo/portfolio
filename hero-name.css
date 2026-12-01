@@ -88,14 +88,8 @@
 @keyframes slogan-reply{0%,100%{transform:translateY(0) rotate(0)}38%{transform:translateY(-.08em) rotate(-2deg)}72%{transform:translateY(.012em) rotate(.6deg)}}
 @media(prefers-reduced-motion:reduce){.hero-slogan .slogan-serious,.hero-slogan .slogan-about,.hero h1.hero-slogan em,.hero-slogan .slogan-serious:hover,.hero-slogan .slogan-about:hover,.hero h1.hero-slogan em:hover{animation:none}}
 
-/* Crisp typography, with pink and cyan as the two hero accents. */
-
-.hero h1.hero-slogan{font-family:'Manrope',Arial,sans-serif;font-weight:800;font-size:clamp(66px,8.3vw,124px);line-height:1.06;letter-spacing:-.065em}
+/* Restore the original display face while retaining the refined size and motion. */
+.hero h1.hero-slogan{font-family:var(--display);font-weight:400;font-size:clamp(62px,7.7vw,118px);line-height:1.12;letter-spacing:-.04em}
 .hero h1.hero-slogan .slogan-about{color:var(--ink);-webkit-text-stroke:0}
-.hero h1.hero-slogan em{font-family:inherit;font-weight:800;letter-spacing:inherit;color:var(--pink)}
-.hero h1.hero-slogan em::before{border-bottom-width:.035em;bottom:.02em}
-.hero h1.hero-slogan em::after{font-size:.2em;top:0;right:-.3em;-webkit-text-stroke:0}
-.hero p.hero-name{font-family:'Manrope',Arial,sans-serif;font-weight:800;font-size:22px;letter-spacing:-.045em}
-.hero p.hero-name em,.hero p.hero-name i{font-family:inherit;font-weight:inherit}
-.hero-name-alias{font-family:'DM Sans',Arial,sans-serif;font-weight:500}
-@media(max-width:800px){.hero h1.hero-slogan{font-size:clamp(46px,11.2vw,88px);line-height:1.1}.hero p.hero-name{font-size:20px}}
+.hero h1.hero-slogan em{font-family:inherit;font-weight:400;letter-spacing:inherit}
+@media(max-width:800px){.hero h1.hero-slogan{font-size:clamp(40px,9.5vw,74px)}}
