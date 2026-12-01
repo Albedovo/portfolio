@@ -74,3 +74,7 @@
 .hero h1.hero-slogan em::after{right:-.35em;top:-.3em;font-size:.3em;color:var(--cyan);-webkit-text-stroke:1px var(--ink);paint-order:stroke fill}
 .hero-sub{margin-top:18px}
 @media(max-width:800px){.slogan-about{-webkit-text-stroke:1.5px var(--ink)}.hero h1.hero-slogan{font-size:clamp(40px,9.5vw,74px)}.hero h1.hero-slogan em{border-width:1.5px}.hero-sub{margin-top:18px}}
+
+/* Keep play expressive without a boxed label. */
+.hero h1.hero-slogan em{background:transparent;border:0;border-radius:0;box-shadow:none;color:var(--pink);padding:0 .04em .07em;margin-left:0;rotate:0deg;font-size:1em}
+.hero h1.hero-slogan em::before{left:0;right:0;bottom:.025em;height:.12em;border-bottom:.055em solid var(--cyan);z-index:-1}
