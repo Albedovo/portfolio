@@ -93,3 +93,10 @@
 .hero h1.hero-slogan .slogan-about{color:var(--ink);-webkit-text-stroke:0}
 .hero h1.hero-slogan em{font-family:inherit;font-weight:400;letter-spacing:inherit}
 @media(max-width:800px){.hero h1.hero-slogan{font-size:clamp(40px,9.5vw,74px)}}
+
+/* Individual letters respond to the pointer; no automatic word bobbing. */
+.hero-slogan .slogan-serious,.hero-slogan .slogan-about,.hero h1.hero-slogan em,.hero-slogan .slogan-serious:hover,.hero-slogan .slogan-about:hover,.hero h1.hero-slogan em:hover,.hero h1.hero-slogan em::after{animation:none;transform:none}
+.slogan-letter{display:inline-block;position:relative;transform-origin:50% 90%;cursor:default}
+.hero h1.hero-slogan em{color:#df267b;text-shadow:1px 1px 0 #a81558,2px 2px 0 #a81558,3px 3px 0 #551c493b,5px 6px 0 #28c8dc38}
+.hero h1.hero-slogan em::before{border-bottom-color:#17b6cf}
+@media(max-width:800px){.hero h1.hero-slogan em{text-shadow:1px 1px 0 #a81558,2px 2px 0 #551c493b,3px 4px 0 #28c8dc38}}
