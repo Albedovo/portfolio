@@ -48,13 +48,12 @@ $('.close').addEventListener('click',()=>dialog.close());dialog.addEventListener
 $('#language').addEventListener('click',()=>{lang=lang==='en'?'zh':'en';document.documentElement.lang=lang==='en'?'en':'zh-CN';document.querySelectorAll('[data-en]').forEach(el=>el.innerHTML=el.dataset[lang]);$('#language').setAttribute('aria-label',t('Switch to Chinese','切换至英文'));$('#language').textContent=lang==='en'?'中 / EN':'中文 / EN';renderProjects();renderMini();renderPlay();labelSound()});
 $('#copy').addEventListener('click',async()=>{try{await navigator.clipboard.writeText('albeedovo@gmail.com');$('#copy-status').textContent=t('Email copied. Say hello!','邮箱已复制，期待你的来信！');burst($('#copy'))}catch{$('#copy-status').textContent='albeedovo@gmail.com'}});
 renderProjects();renderMini();renderPlay();
-// Small moments of play: confetti shapes, a curious "e", tilting cards.
+// Small moments of play: confetti, tilting cards.
 const calm=matchMedia('(prefers-reduced-motion: reduce)').matches;
 function burst(origin,n=18){if(calm||!origin)return;const r=origin.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height/2,shapes=['●','◎','■','◆','▲','✦'],colors=['#ff4f9a','#31d7f0','#ffe14a','#7a5cff','#1b1530','#b6a4ff'];
  for(let i=0;i<n;i++){const s=document.createElement('span');s.className='confetti';s.textContent=shapes[i%shapes.length];s.style.color=colors[i%colors.length];s.style.left=cx+'px';s.style.top=cy+'px';document.body.appendChild(s);
   const a=Math.random()*Math.PI*2,d=80+Math.random()*160;s.animate([{transform:'translate(-50%,-50%) scale(.4) rotate(0)',opacity:1},{transform:`translate(calc(-50% + ${Math.cos(a)*d}px),calc(-50% + ${Math.sin(a)*d+120}px)) scale(1.1) rotate(${Math.random()*540-270}deg)`,opacity:0}],{duration:900+Math.random()*500,easing:'cubic-bezier(.2,.7,.3,1)'}).onfinish=()=>s.remove()}}
-const art=$('.hero-art');art.addEventListener('click',()=>{art.classList.remove('spin');void art.offsetWidth;art.classList.add('spin');burst(art,24)});
-if(!calm){$('.hero').addEventListener('pointermove',e=>{const r=art.getBoundingClientRect(),x=(e.clientX-(r.left+r.width/2))/40,y=(e.clientY-(r.top+r.height/2))/40;art.style.setProperty('--px',Math.max(-12,Math.min(12,x))+'px');art.style.setProperty('--py',Math.max(-12,Math.min(12,y))+'px')});
+if(!calm){
  document.addEventListener('pointermove',e=>{const c=e.target.closest?.('.project,.mini');if(!c)return;const r=c.getBoundingClientRect();c.style.setProperty('--rx',((e.clientY-r.top)/r.height-.5)*-3+'deg');c.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*3+'deg')})}
 
 // One beat clock for the whole page: the lane's notes, the soundtrack and every pulsing element share it.
@@ -128,3 +127,16 @@ if(calm)lane.classList.add('still');
 nextStep=Math.ceil((songTime()+TRAVEL)/STEP);requestAnimationFrame(frame);
 lane.addEventListener('pointerdown',e=>{if(e.button)return;tryHit()});
 lane.addEventListener('keydown',e=>{if(![' ','f','j','F','J'].includes(e.key))return;e.preventDefault();if(!e.repeat)tryHit()});
+
+// Hero name: each letter is a key. Hovering lifts it and, with sound on, plays a note.
+(()=>{const h=$('.hero-name');if(!h)return;h.setAttribute('aria-label','Xiwen Yan');let i=0;
+ const wrap=node=>[...node.childNodes].forEach(n=>{if(n.nodeType===3){const f=document.createDocumentFragment();[...n.textContent].forEach(c=>{if(c===' '){f.append(' ');return}const s=document.createElement('span');s.className='ch';s.style.setProperty('--i',i++);s.textContent=c;s.setAttribute('aria-hidden','true');f.append(s)});n.replaceWith(f)}else wrap(n)});
+ // Splitting into inline-blocks drops the font's kerning (Y–a especially), so put each letter back where it was.
+ const kern=()=>{const chars=[...h.querySelectorAll('.ch')],c=document.createElement('canvas').getContext('2d'),cs=getComputedStyle(h);chars.forEach(s=>s.style.marginLeft='');
+  c.font=`${cs.fontWeight} ${cs.fontSize} ${cs.fontFamily}`;c.fontKerning='normal';
+  for(let k=1;k<chars.length;k++){const a=chars[k-1],b=chars[k];if(a.parentNode!==b.parentNode&&!(a.parentNode.tagName==='EM'&&b.parentNode.tagName==='I'))continue;
+   const pair=c.measureText(a.textContent+b.textContent).width,solo=c.measureText(a.textContent).width+c.measureText(b.textContent).width;
+   if(Math.abs(pair-solo)>.5)b.style.marginLeft=(pair-solo)+'px'}};
+ wrap(h);document.fonts?.ready.then(kern);addEventListener('resize',()=>{clearTimeout(h._k);h._k=setTimeout(kern,150)});
+ h.querySelectorAll('.ch').forEach((s,k)=>s.addEventListener('pointerenter',()=>{if(calm)return;s.classList.remove('hop');void s.offsetWidth;s.classList.add('hop');hitSound(k%4)}));
+ h.addEventListener('animationend',e=>e.target.classList.remove('hop'));})();
