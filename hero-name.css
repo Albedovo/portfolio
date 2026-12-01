@@ -55,3 +55,13 @@
 .hero h1.hero-slogan em{font-style:normal;color:var(--pink);-webkit-text-stroke:0;text-shadow:none;animation:none;transform:none}
 .hero-sub{margin-top:6px;padding-top:20px;width:min(880px,100%)}
 @media(max-width:800px){.hero-main{gap:24px;padding:32px 0}.hero p.hero-name{font-size:21px;word-spacing:normal}.hero-name-alias{font-size:12px;margin-left:8px}.hero h1.hero-slogan{font-size:clamp(44px,10vw,76px);line-height:1;letter-spacing:-.04em}.hero-sub{margin-top:6px;padding-top:18px}}
+
+/* A playful accent with enough quiet space for the statement to read. */
+.hero h1.hero-slogan em{display:inline-block;position:relative;isolation:isolate;transform-origin:50% 90%;animation:play-nudge 5s ease-in-out infinite;padding:0 .04em .07em}
+.hero h1.hero-slogan em::before{content:"";position:absolute;z-index:-1;left:0;right:0;bottom:.025em;height:.12em;border-bottom:.055em solid var(--cyan);border-radius:50%;transform:rotate(-4deg)}
+.hero h1.hero-slogan em::after{content:"✦";position:absolute;right:-.38em;top:-.14em;font-family:Arial,sans-serif;font-size:.25em;line-height:1;color:var(--ink);animation:play-spark 5s ease-in-out infinite}
+.hero h1.hero-slogan em:hover{animation:play-hover .6s cubic-bezier(.2,.8,.3,1)}
+@keyframes play-nudge{0%,66%,100%{transform:translateY(0) rotate(0)}72%{transform:translateY(-.065em) rotate(-2deg)}78%{transform:translateY(0) rotate(1deg)}84%{transform:translateY(-.025em) rotate(-.5deg)}90%{transform:translateY(0) rotate(0)}}
+@keyframes play-spark{0%,66%,100%{transform:rotate(0) scale(1)}74%{transform:rotate(35deg) scale(1.22)}88%{transform:rotate(0) scale(1)}}
+@keyframes play-hover{0%,100%{transform:translateY(0) rotate(0)}40%{transform:translateY(-.09em) rotate(-3deg)}70%{transform:translateY(0) rotate(1deg)}}
+@media(prefers-reduced-motion:reduce){.hero h1.hero-slogan em,.hero h1.hero-slogan em::after,.hero h1.hero-slogan em:hover{animation:none}}
