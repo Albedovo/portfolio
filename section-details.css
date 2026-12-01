@@ -39,3 +39,6 @@
 .discovery-side-by-side .ui-example figcaption,.discovery-side-by-side .five-cards figcaption{font-size:11px;line-height:1.6;margin-top:12px;color:#c4ccb8}
 @media(max-width:1000px) and (min-width:761px){.discovery-side-by-side{gap:30px;grid-template-columns:minmax(0,1fr) 300px}.inn-discover-v4 .discovery-side-by-side .discovery-details{gap:20px 14px}}
 @media(max-width:760px){.discovery-side-by-side{grid-template-columns:360px 300px;gap:36px;overflow-x:auto;padding:8px 0 28px;align-items:center}.inn-discover-v4 .discovery-side-by-side .discovery-details{gap:22px 16px}.inn-discover-v4 .discovery-side-by-side .five-cards{gap:22px 12px;padding:0;margin:0;border:0}.discovery-side-by-side .five-cards figure:nth-child(2){margin-top:0}.discovery-side-by-side .five-cards figure:nth-child(5){margin-top:0}}
+
+/* Four selected cards in a compact, aligned collection. */
+.discovery-side-by-side{grid-template-columns:minmax(0,1fr) 240px}.inn-discover-v4 .discovery-side-by-side .five-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}@media(max-width:1000px) and (min-width:761px){.discovery-side-by-side{grid-template-columns:minmax(0,1fr) 240px}}@media(max-width:760px){.discovery-side-by-side{grid-template-columns:360px 240px}}
