@@ -208,3 +208,7 @@ dialog .close{float:right;width:36px;height:36px;border-radius:50%;background:va
 .cs .ring b{font:400 46px/1 var(--display);color:var(--ink)}
 .cs-arrow{font-size:28px;font-weight:800}
 @media(max-width:1000px){.count-fix{margin-left:0}.count-body{grid-template-columns:1fr}}
+
+.data-note{margin:28px 0 0 110px;font-size:13px;line-height:1.65;color:var(--muted,#666c60);max-width:60em;border-left:3px solid currentColor;padding-left:14px}
+.data-note b{color:inherit;font-weight:700}
+@media(max-width:1000px){.data-note{margin-left:0}}

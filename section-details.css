@@ -42,3 +42,10 @@
 
 /* Four selected cards in a compact, aligned collection. */
 .discovery-side-by-side{grid-template-columns:minmax(0,1fr) 240px}.inn-discover-v4 .discovery-side-by-side .five-cards{grid-template-columns:repeat(2,minmax(0,1fr));gap:22px 18px}@media(max-width:1000px) and (min-width:761px){.discovery-side-by-side{grid-template-columns:minmax(0,1fr) 240px}}@media(max-width:760px){.discovery-side-by-side{grid-template-columns:360px 240px}}
+
+.inn-evidence{padding:45px 0 40px}.inn-evidence .ev-head{display:grid;grid-template-columns:1fr 1fr;gap:50px;align-items:end;margin-bottom:28px}.inn-evidence .folio-heading{font-size:36px}.inn-evidence .folio-copy{font-size:15px;line-height:1.8}
+.ev-list{display:grid;gap:0;border-top:1px solid #39433d}.ev-row{display:grid;grid-template-columns:.8fr 1.1fr 1.1fr 1.1fr;gap:26px;padding:24px 0;border-bottom:1px solid #39433d;align-items:start}
+.ev-row h3{font:600 17px/1.4 var(--folio-font);margin:0;color:#f0eee6}.ev-row b{display:block;font:500 11px/1.4 'DM Mono',monospace;letter-spacing:.8px;text-transform:uppercase;color:#c1f76b;margin-bottom:8px}.ev-row p{font:14px/1.7 var(--folio-font);color:#c7d2bd;margin:0}
+.ev-next{font:14px/1.7 var(--folio-font);color:#aab99e;margin:22px 0 0;max-width:62em}
+.ev-reg{margin-top:36px;padding:26px 28px;border:1px solid #39433d;border-radius:6px;background:#ffffff08}.ev-reg h3{font:600 18px/1.4 var(--folio-font);margin:0 0 10px;color:#f0eee6}.ev-reg .folio-copy{max-width:60em;margin:0;color:#c7d2bd}
+@media(max-width:900px){.inn-evidence .ev-head{grid-template-columns:1fr;gap:18px}.ev-row{grid-template-columns:1fr;gap:14px}.inn-evidence .folio-heading{font-size:30px}}
